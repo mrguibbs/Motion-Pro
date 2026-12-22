@@ -1,0 +1,9 @@
+{
+  "format": "1600x500",
+  "theme": { "accent": "#C8FF3D" },
+  "scenes": [
+    { "type": "title", "text": "Motion Pro", "accent": "Motion Pro", "cap": 5.6, "seconds": 2.6 },
+    { "type": "gallery", "files": ["../../../../examples/your-files/picture-1.jpg", "../../../../examples/your-files/picture-2.jpg", "../../../../examples/your-files/picture-3.jpg", "../../../../examples/your-files/picture-4.jpg"], "seconds": 3.4 },
+    { "type": "title", "text": "One camera.|No cuts.", "cap": 3.6, "seconds": 2.6 }
+  ]
+}

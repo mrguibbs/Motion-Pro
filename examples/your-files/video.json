@@ -1,0 +1,17 @@
+{
+  "format": "16:9",
+  "lang": "en",
+  "look": "night",
+  "theme": { "accent": "#FF5A36" },
+  "scenes": [
+    { "type": "logo", "file": "logo.svg", "text": "Your logo, solid" },
+    { "type": "screen", "file": "app.jpg", "text": "Your app, in your hand" },
+    { "type": "gallery", "files": ["picture-1.jpg", "picture-2.jpg", "picture-3.jpg", "picture-4.jpg"] },
+    { "type": "clip", "file": "clip.mp4", "start": 0, "seconds": 4.6,
+      "captions": [
+        { "at": 1.0, "text": "The camera flies into your video" },
+        { "at": 3.0, "text": "And out again", "accent": "out", "big": true }
+      ] },
+    { "type": "end", "name": "@yourname", "line": "Everything here is yours" }
+  ]
+}

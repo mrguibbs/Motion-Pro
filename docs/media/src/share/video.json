@@ -1,0 +1,7 @@
+{
+  "format": "1280x640",
+  "theme": { "accent": "#C8FF3D" },
+  "scenes": [
+    { "type": "title", "small": "3D videos with Claude Code", "text": "Motion Pro", "accent": "Motion Pro", "cap": 4.4, "seconds": 3 }
+  ]
+}

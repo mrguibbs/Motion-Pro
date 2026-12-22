@@ -1,0 +1,16 @@
+/* Inter's outlines overlap and cross themselves (M, P, Z, e...). A page draws that correctly; a 3D triangulator does not.
+   union() returns the same letter as clean, separate outlines: cut every line where it crosses another, reconnect the
+   pieces so nothing crosses, then keep only the loops that really separate ink from empty space. */
+import * as THREE from 'three';
+const winding = (polys, x, y) => { let w = 0; for (const p of polys) for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length]; if ((a.y <= y) !== (b.y <= y) && a.x + (y - a.y) / (b.y - a.y) * (b.x - a.x) > x) w += b.y > a.y ? 1 : -1; } return w; };
+export function union(paths, size, seg = 10) {
+  const eps = size * 1e-4, polys = paths.map((s) => s.getPoints(seg)).map((p) => p.filter((q, i) => q.distanceTo(p[(i + 1) % p.length]) > eps)).filter((p) => p.length > 2), edges = [];
+  polys.forEach((p) => p.forEach((a, i) => edges.push({ a, b: p[(i + 1) % p.length], cuts: [] })));
+  const first = []; { let k = 0; polys.forEach((p) => { p.forEach((_, i) => { first[k + i] = k + (i + 1) % p.length; }); k += p.length; }); }
+  for (let i = 0; i < edges.length; i++) for (let j = i + 1; j < edges.length; j++) { if (first[i] === j || first[j] === i) continue; const { a, b } = edges[i], { a: c, b: d } = edges[j], rx = b.x - a.x, ry = b.y - a.y, sx = d.x - c.x, sy = d.y - c.y, k = rx * sy - ry * sx; if (Math.abs(k) < 1e-12 * size * size) continue; const t = ((c.x - a.x) * sy - (c.y - a.y) * sx) / k, u = ((c.x - a.x) * ry - (c.y - a.y) * rx) / k; if (t < 0 || t >= 1 || u < 0 || u >= 1) continue; const x = new THREE.Vector2(a.x + rx * t, a.y + ry * t), A = { t, x }, B = { t: u, x }; A.twin = B; B.twin = A; edges[i].cuts.push(A); edges[j].cuts.push(B); }
+  // walk: at a crossing, leave along the other line
+  const nodes = []; edges.forEach((e, i) => { e.cuts.sort((p, q) => p.t - q.t); e.start = { x: e.a }; e.seq = [e.start, ...e.cuts]; }); edges.forEach((e, i) => e.seq.forEach((n, k) => { n.after = e.seq[k + 1] || edges[first[i]].start; nodes.push(n); }));
+  const seen = new Set(), loops = []; for (const s of nodes) { if (seen.has(s)) continue; const loop = []; let n = s; while (!seen.has(n)) { seen.add(n); loop.push(n.x); const m = n.after; n = m.twin || m; } const c = loop.filter((q, i) => q.distanceTo(loop[(i + 1) % loop.length]) > eps); if (c.length > 2 && Math.abs(THREE.ShapeUtils.area(c)) > size * size * 2e-5) loops.push(c); }
+  const outer = [], holes = []; for (const l of loops) { let k = 0, best = 0; l.forEach((q, i) => { const d = q.distanceTo(l[(i + 1) % l.length]); if (d > best) { best = d; k = i; } }); const a = l[k], b = l[(k + 1) % l.length], mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, o = eps * 2, nx = -(b.y - a.y) / best * o, ny = (b.x - a.x) / best * o, left = winding(polys, mx + nx, my + ny) !== 0, right = winding(polys, mx - nx, my - ny) !== 0; if (left === right) continue; const ccw = THREE.ShapeUtils.area(l) > 0; (ccw === left ? outer : holes).push(l); }
+  const size2 = (l) => Math.abs(THREE.ShapeUtils.area(l)), shapes = outer.sort((p, q) => size2(p) - size2(q)).map((l) => ({ l, s: new THREE.Shape(l) })); holes.forEach((h) => shapes.find((o) => size2(o.l) > size2(h) && winding([o.l], h[0].x + (h[1].x - h[0].x) / 2, h[0].y + (h[1].y - h[0].y) / 2))?.s.holes.push(new THREE.Path(h))); return shapes.map((o) => o.s);
+}

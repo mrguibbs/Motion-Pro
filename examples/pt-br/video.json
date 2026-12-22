@@ -1,0 +1,14 @@
+{
+  "format": "9:16",
+  "lang": "pt",
+  "locale": "pt-BR",
+  "look": "day",
+  "theme": { "accent": "#3D4DFF" },
+  "scenes": [
+    { "type": "title", "small": "Sem cortes", "text": "Sua ideia|em três|dimensões", "accent": "dimensões" },
+    { "type": "flip", "before": "Mais um vídeo comum", "after": "Uma câmera|em movimento" },
+    { "type": "number", "value": 9, "label": "tipos de cena" },
+    { "type": "list", "text": "Você só precisa de", "items": ["Um texto", "Suas imagens", "Uma cor"] },
+    { "type": "end", "name": "@seunome", "line": "Faça o seu hoje" }
+  ]
+}

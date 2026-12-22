@@ -1,0 +1,12 @@
+/* The page around the 3D canvas, and the captions on top of footage. */
+@font-face { font-family: Inter; src: url("../vendor/fonts/InterVariable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+* { box-sizing: border-box; margin: 0; }
+html, body { overflow: hidden; background: #000; }
+#main { position: absolute; left: 0; top: 0; overflow: hidden; font-family: Inter, system-ui, sans-serif; }
+#gl, #caps, #shade { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#shade { background: linear-gradient(180deg, transparent 52%, rgba(6, 7, 10, .66)); opacity: 0; }
+.cap { position: absolute; left: 8%; width: 84%; bottom: 9%; text-align: center; color: #fff; font-weight: 700; line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; visibility: hidden; text-shadow: 0 .04em .5em rgba(0, 0, 0, .55); }
+.cap span { display: inline-block; }
+.cap .hot { color: var(--accent); }
+/* vertical video: stay above the app's own buttons and caption */
+@media (max-aspect-ratio: 1/1) { .cap { bottom: 25%; } }

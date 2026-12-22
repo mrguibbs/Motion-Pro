@@ -1,0 +1,13 @@
+{
+  "format": "9:16",
+  "lang": "en",
+  "look": "night",
+  "theme": { "accent": "#C8FF3D" },
+  "scenes": [
+    { "type": "title", "small": "One stage", "text": "One|camera|no cuts", "accent": "no cuts" },
+    { "type": "flip", "before": "Slides and stock clips", "after": "A place you fly through" },
+    { "type": "number", "value": 360, "suffix": "°", "label": "around every idea" },
+    { "type": "list", "text": "Make yours", "items": ["Write the scenes", "Look at them", "Render"] },
+    { "type": "end", "name": "@yourname", "line": "Make yours today" }
+  ]
+}
