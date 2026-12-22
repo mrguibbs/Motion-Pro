@@ -28,7 +28,7 @@ Bright accents (lime, orange, cyan) suit `night`. Deep ones (blue, red, green) s
 
 ## Sound
 
-Every effect is generated from the film's own moments: air for a flight, a low thud when something lands, ticks for the counter, a soft chime when an idea arrives. Finished videos are mixed to −14 LUFS when they have music or a voice.
+Every effect is generated from the film's own moments: air for a flight, a low thud when something lands, ticks for the counter, a soft chime when an idea arrives. Videos with music or a voice aim for −14 LUFS; very short ones can come out louder.
 
 ## Changing the code
 
